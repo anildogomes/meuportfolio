@@ -12,6 +12,19 @@ Modern, responsive professional portfolio for **Anildo Gomes**, highlighting car
 - **Rich Experience Details**: Markdown-rendered descriptions and project showcases.
 - **Direct Contact & Socials**: Quick links to LinkedIn, GitHub, Instagram, X (Twitter), and Email.
 
+## Painel Administrativo
+
+O site possui um **acesso restrito para editar e excluir conteúdo** (foto de perfil, habilidades, formação, cursos/certificados, objetivos, experiências e projetos).
+
+- **Como acessar:** clique no ícone de **cadeado** (🔒) na barra superior, ao lado do seletor de idioma.
+- **Senha inicial:** `anildo2025` — altere-a em **Dados → Alterar senha**.
+- **Idiomas:** o painel edita português e inglês de forma independente (seletor `PT`/`EN`).
+- **Persistência:** as alterações ficam salvas no `localStorage` do navegador (key `portfolio:content:v1`). A senha é guardada de forma hasheada (SHA-256) em `portfolio:auth:v1`.
+- **Backup/migração:** em **Dados** é possível **Exportar JSON**, **Importar JSON** (leva as alterações para outro dispositivo) e **Apagar todas as alterações** (restaura o padrão definido em `translations.ts`).
+- **Foto de perfil:** aceita URL ou upload de imagem (redimensionada para 700px e convertida em JPEG/base64). O botão *Remover foto* limpa o campo.
+
+> Nota: por ser um site estático (GitHub Pages), a proteção é local do navegador — serve para uso pessoal/editorial, não como autenticação de servidor.
+
 ## Tech Stack
 
 - **React 18** with **TypeScript**

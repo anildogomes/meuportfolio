@@ -23,9 +23,12 @@ import {
   Coffee,
   Terminal,
   Menu,
-  X
+  X,
+  Lock
 } from 'lucide-react';
-import { translations, Language } from './translations';
+import { Language } from './translations';
+import { useMergedContent } from './contentStore';
+import AdminPanel from './AdminPanel';
 import Markdown from 'react-markdown';
 
 const Github = ({ size = 18, className = "" }: { size?: number; className?: string }) => (
@@ -63,8 +66,9 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState('about');
   const [isMobile, setIsMobile] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
 
-  const t = translations[lang];
+  const t = useMergedContent(lang);
 
   // Theme application
   useEffect(() => {
@@ -197,6 +201,16 @@ export default function App() {
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={() => setIsAdminOpen(true)}
+              className="p-2 md:p-2.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-600 dark:text-zinc-300 active:scale-90 cursor-pointer relative z-[60]"
+              title={t.admin.open}
+              aria-label={t.admin.open}
+            >
+              <Lock size={20} className="md:w-[22px] md:h-[22px]" />
+            </button>
+
             <button 
               type="button"
               onClick={toggleDark}
@@ -221,16 +235,22 @@ export default function App() {
               className="relative shrink-0"
             >
               <div className="w-40 h-40 md:w-56 md:h-56 rounded-3xl overflow-hidden border-4 border-emerald-500/20 shadow-2xl shadow-emerald-500/10 bg-zinc-100 dark:bg-zinc-800 relative">
-                <img 
-                  src="https://lh3.googleusercontent.com/d/1Fms18CFX16ZpwC3blK8IAT1A9EPzFFMj" 
-                  alt={t.hero.name} 
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400&h=400";
-                  }}
-                />
+                {t.hero.photo ? (
+                  <img 
+                    src={t.hero.photo} 
+                    alt={t.hero.name} 
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src = "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400&h=400";
+                    }}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-violet-500/20 text-emerald-600 dark:text-emerald-400 font-display font-bold text-3xl">
+                    {String(t.hero.name || '?').trim().charAt(0)}
+                  </div>
+                )}
               </div>
               <div className="absolute -bottom-3 -right-3 bg-emerald-500 text-white p-2.5 rounded-xl shadow-lg z-10">
                 <Code size={20} />
@@ -741,6 +761,8 @@ export default function App() {
         </div>
       </footer>
       </div>
+
+      {isAdminOpen && <AdminPanel lang={lang} onClose={() => setIsAdminOpen(false)} />}
     </div>
   );
 }
